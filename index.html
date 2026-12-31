@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لغز العدد 1089</title>
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo العربي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #020617;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.12), transparent 35%);
+            background-attachment: fixed;
+        }
+        /* تأثير الزجاج الناعم */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+        /* حركة ظهور البطاقات */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-step {
+            animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+        .math-expr {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        /* إخفاء أسهم حقل الرقم الافتراضية */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- الهيدر -->
+    <header class="pt-8 pb-4 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-sky-500/20 border border-emerald-400/25 text-emerald-400 mb-4 shadow-lg shadow-emerald-500/10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                    <line x1="8" y1="6" x2="16" y2="6"></line>
+                    <path d="M16 14v4"></path>
+                    <path d="M16 10h.01"></path>
+                    <path d="M12 10h.01"></path>
+                    <path d="M8 10h.01"></path>
+                    <path d="M12 14h.01"></path>
+                    <path d="M8 14h.01"></path>
+                    <path d="M12 18h.01"></path>
+                    <path d="M8 18h.01"></path>
+                </svg>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+                لغز العدد <span class="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 to-sky-400">1089</span>
+            </h1>
+            <p class="mt-2.5 text-slate-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                أدخل رقماً صحيحاً من <span class="text-sky-300 font-bold">100</span> إلى <span class="text-sky-300 font-bold">999</span> بشرط <span class="text-emerald-300 font-bold">ألا يتساوى</span> رقم الآحاد مع رقم المئات، واكتشف السحر الرياضي!
+            </p>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow w-full max-w-3xl mx-auto px-4 py-6">
+        
+        <!-- لوحة الإدخال والتحكم -->
+        <section class="glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/40 mb-8">
+            <label for="numberInput" class="block text-sm sm:text-base font-bold text-slate-200 mb-3">
+                أدخل الرقم الثلاثي:
+            </label>
+            
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-grow">
+                    <input 
+                        type="number" 
+                        id="numberInput" 
+                        min="100" 
+                        max="999" 
+                        placeholder="أدخل رقماً من 100 إلى 999"
+                        class="w-full px-5 py-3.5 text-2xl font-extrabold text-center tracking-widest text-white bg-slate-950/70 border border-slate-700/80 rounded-2xl focus:outline-none focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/15 transition-all placeholder:text-slate-600 placeholder:text-base placeholder:font-normal placeholder:tracking-normal"
+                    >
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+                    <button 
+                        id="calcBtn"
+                        class="px-7 py-3.5 bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.98] text-slate-950 font-extrabold rounded-2xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span>احسب</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+
+                    <button 
+                        id="randomBtn"
+                        class="px-5 py-3.5 bg-slate-800/80 hover:bg-slate-700/90 active:scale-[0.98] text-sky-300 border border-sky-500/25 font-bold rounded-2xl transition-all flex items-center justify-center gap-2 cursor-pointer text-sm sm:text-base whitespace-nowrap"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 3 21 3 21 8"></polyline>
+                            <line x1="4" y1="20" x2="21" y2="3"></line>
+                            <polyline points="21 16 21 21 16 21"></polyline>
+                            <line x1="15" y1="15" x2="21" y2="21"></line>
+                            <line x1="4" y1="4" x2="9" y2="9"></line>
+                        </svg>
+                        <span>توليد رقم عشوائي</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- رسالة الخطأ -->
+            <div id="errorBox" class="hidden mt-4 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm font-semibold flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span id="errorMessage"></span>
+            </div>
+        </section>
+
+        <!-- حاوية خطوات الحل -->
+        <section id="stepsContainer" class="space-y-4">
+            <!-- يتم توليد البطاقات تلقائياً عبر JavaScript عند الحساب -->
+        </section>
+
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="py-5 text-center text-slate-500 text-xs sm:text-sm border-t border-white/5">
+        لغز العدد 1089 &bull; تطبيق ويب تفاعلي أنيق
+    </footer>
+
+    <script>
+        const numberInput = document.getElementById('numberInput');
+        const calcBtn = document.getElementById('calcBtn');
+        const randomBtn = document.getElementById('randomBtn');
+        const errorBox = document.getElementById('errorBox');
+        const errorMessage = document.getElementById('errorMessage');
+        const stepsContainer = document.getElementById('stepsContainer');
+
+        /**
+         * إظهار رسالة خطأ واضحة
+         */
+        function showError(msg) {
+            errorMessage.textContent = msg;
+            errorBox.classList.remove('hidden');
+            stepsContainer.innerHTML = '';
+        }
+
+        /**
+         * إخفاء رسالة الخطأ
+         */
+        function hideError() {
+            errorBox.classList.add('hidden');
+        }
+
+        /**
+         * عكس رقم بصيغة 3 خانات دائماً (مثال: 099 -> 990)
+         */
+        function reverseThreeDigits(num) {
+            return String(num).padStart(3, '0').split('').reverse().join('');
+        }
+
+        /**
+         * توليد رقم عشوائي بين 100 و 999 يختلف فيه الآحاد عن المئات وحسابه فوراً
+         */
+        function generateMatchingRandom() {
+            const hundreds = Math.floor(Math.random() * 9) + 1; // 1 إلى 9
+            const tens = Math.floor(Math.random() * 10);        // 0 إلى 9
+            let units = Math.floor(Math.random() * 10);         // 0 إلى 9
+            while (units === hundreds) {
+                units = Math.floor(Math.random() * 10);
+            }
+            const generated = hundreds * 100 + tens * 10 + units;
+            
+            numberInput.value = generated;
+            runCalculation();
+        }
+
+        /**
+         * التحقق من الشرطين وتنفيذ خطوات الحل
+         */
+        function runCalculation() {
+            const raw = numberInput.value.trim();
+
+            if (raw === '' || isNaN(raw) || !Number.isInteger(Number(raw))) {
+                showError('الرجاء إدخال عدد صحيح مكون من 3 أرقام (من 100 إلى 999).');
+                return;
+            }
+
+            const num = Number(raw);
+
+            // الشرط الأول: بين 100 و 999
+            if (num < 100 || num > 999) {
+                showError('يجب أن يكون الرقم عدداً صحيحاً بين 100 و 999.');
+                return;
+            }
+
+            // استخراج المئات والآحاد للتحقق فقط دون عرض مسمياتهما
+            const hundreds = Math.floor(num / 100);
+            const units = num % 10;
+
+            // الشرط الثاني: إذا تساوى الآحاد مع المئات
+            if (hundreds === units) {
+                showError('لا يسمح بإدخال هذا الرقم');
+                return;
+            }
+
+            hideError();
+
+            // العمليات الحسابية
+            const revNumStr = reverseThreeDigits(num);
+            const revNum = parseInt(revNumStr, 10);
+            const larger = Math.max(num, revNum);
+            const smaller = Math.min(num, revNum);
+            const largerStr = String(larger).padStart(3, '0');
+            const smallerStr = String(smaller).padStart(3, '0');
+            const diff = larger - smaller;
+            const diffStr = String(diff).padStart(3, '0');
+            const revDiffStr = reverseThreeDigits(diff);
+            const revDiff = parseInt(revDiffStr, 10);
+            const finalResult = diff + revDiff;
+
+            // رسم بطاقات الخطوات بشكل نظيف ومتسلسل
+            stepsContainer.innerHTML = `
+                <!-- الخطوة 1: الرقم المدخل -->
+                <div class="animate-step glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="animation-delay: 0.05s;">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 font-extrabold flex items-center justify-center shrink-0">1</div>
+                        <div>
+                            <h3 class="font-bold text-white text-base sm:text-lg">الرقم المدخل</h3>
+                        </div>
+                    </div>
+                    <div class="math-expr bg-slate-950/60 border border-white/10 px-6 py-2.5 rounded-2xl text-2xl font-extrabold text-white text-center">
+                        ${num}
+                    </div>
+                </div>
+
+                <!-- الخطوة 2: عكس الرقم -->
+                <div class="animate-step glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="animation-delay: 0.14s;">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 font-extrabold flex items-center justify-center shrink-0">2</div>
+                        <div>
+                            <h3 class="font-bold text-white text-base sm:text-lg">عكس الرقم</h3>
+                        </div>
+                    </div>
+                    <div class="math-expr bg-slate-950/60 border border-white/10 px-6 py-2.5 rounded-2xl text-xl sm:text-2xl font-extrabold text-center">
+                        <span class="text-slate-300">${num}</span>
+                        <span class="text-slate-500 mx-2">&rarr;</span>
+                        <span class="text-sky-400">${revNumStr}</span>
+                    </div>
+                </div>
+
+                <!-- الخطوة 3: ناتج الطرح -->
+                <div class="animate-step glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="animation-delay: 0.23s;">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 font-extrabold flex items-center justify-center shrink-0">3</div>
+                        <div>
+                            <h3 class="font-bold text-white text-base sm:text-lg">ناتج الطرح (الكبير &minus; الصغير)</h3>
+                        </div>
+                    </div>
+                    <div class="math-expr bg-slate-950/60 border border-white/10 px-6 py-2.5 rounded-2xl text-xl sm:text-2xl font-extrabold text-center">
+                        ${largerStr} <span class="text-rose-400 mx-1">&minus;</span> ${smallerStr} <span class="text-slate-500 mx-1">=</span> <span class="text-amber-300">${diffStr}</span>
+                    </div>
+                </div>
+
+                <!-- الخطوة 4: عكس ناتج الطرح -->
+                <div class="animate-step glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="animation-delay: 0.32s;">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 font-extrabold flex items-center justify-center shrink-0">4</div>
+                        <div>
+                            <h3 class="font-bold text-white text-base sm:text-lg">عكس ناتج الطرح</h3>
+                        </div>
+                    </div>
+                    <div class="math-expr bg-slate-950/60 border border-white/10 px-6 py-2.5 rounded-2xl text-xl sm:text-2xl font-extrabold text-center">
+                        <span class="text-amber-300">${diffStr}</span>
+                        <span class="text-slate-500 mx-2">&rarr;</span>
+                        <span class="text-indigo-300">${revDiffStr}</span>
+                    </div>
+                </div>
+
+                <!-- الخطوة 5: النتيجة النهائية -->
+                <div class="animate-step rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-emerald-500/20 via-emerald-900/30 to-slate-900/80 border border-emerald-400/40 shadow-xl shadow-emerald-500/15" style="animation-delay: 0.41s;">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/25 border border-emerald-400/45 text-emerald-300 font-extrabold text-xl flex items-center justify-center shrink-0">5</div>
+                            <div>
+                                <h3 class="font-extrabold text-emerald-200 text-lg sm:text-xl">النتيجة النهائية</h3>
+                            </div>
+                        </div>
+                        <div class="math-expr bg-emerald-950/70 border border-emerald-400/35 px-6 py-3 rounded-2xl text-2xl sm:text-3xl font-extrabold text-emerald-300 text-center">
+                            ${diffStr} <span class="text-emerald-500 mx-1">+</span> ${revDiffStr} <span class="text-emerald-500 mx-1">=</span> <span class="text-white">${finalResult}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ربط الأحداث
+        calcBtn.addEventListener('click', runCalculation);
+        randomBtn.addEventListener('click', generateMatchingRandom);
+        numberInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') runCalculation();
+        });
+    </script>
+</body>
+</html>
